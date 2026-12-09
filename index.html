@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xavi</title>
+<meta name="claude:search" content="Introductory landing page for Xavi, an early-stage AI personal HR tool that turns scattered personal records into evidence of ability and a personal narrative. Readers learn the problem, how it works in four steps, its principles and project status, in English with a Korean toggle. Deep teal and coral website with a sample product card. Startup landing page, product intro site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, personal. Says what it is, admits it's early.
+   IDEA: a personal record book that becomes proof: scattered notes on the left, an evidence card on the right.
+   PICTURE: product card mock: journal snippets flowing into an evidence card with ability rows and a narrative line.
+   COLOUR and TYPE: deep teal field, white, coral accent (same as the vision page). Inter Tight + Noto Sans KR.
+   LAYOUT: nav, hero (headline + card), problem, 4 steps, principles, for whom, status, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#11181b,#eef2f2);--mute:light-dark(#55636a,#9fb0b4);
+--line:light-dark(#e1e8e9,#23302f);--deep:#0f4c5c;--deep2:#0b3a46;--acc:#ff6b4a;--card:light-dark(#f3f7f7,#162022);--paper:light-dark(#ffffff,#121b1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+:lang(ko) body,html[lang=ko] body{word-break:keep-all;font-family:"Noto Sans KR","Inter Tight",system-ui,sans-serif;font-size:16px}
+.band{padding:clamp(36px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(36px,6vw,56px)}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:inherit}
+html{scroll-padding-top:72px}
+/* nav */
+.top{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:8px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{font-weight:700;font-size:22px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px;min-height:44px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc);display:inline-block}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;opacity:.9}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.lang{font:600 14px/1 inherit;font-family:inherit;background:#fff;color:var(--deep);border:0;border-radius:999px;padding:0 14px;min-height:40px;min-width:64px;cursor:pointer}
+.lang:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-top:clamp(24px,5vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero p.lead{font-size:19px;opacity:.92;max-width:34em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--acc);color:#1a0b06}.btn.s{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* product card */
+.mock{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:center}
+.notes{display:grid;gap:10px}
+.notes div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45}
+.notes div:nth-child(2){margin-left:14px}.notes div:nth-child(3){margin-left:4px}
+.notes b{display:block;font-size:12px;opacity:.7;font-weight:500}
+.ev{background:var(--paper);color:var(--ink);border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.ev h4{margin:0 0 2px;font-size:13px;color:var(--mute);font-weight:500}
+.ev .who{font-weight:700;font-size:18px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;margin-bottom:8px}
+.bar{height:8px;border-radius:4px;background:var(--card);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--deep);border-radius:4px}
+.row .k{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.story{margin-top:12px;border-left:3px solid var(--acc);padding-left:10px;font-size:13px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:12px;background:var(--card);border-radius:999px;padding:3px 9px}
+.sample{font-size:12px;opacity:.7;margin-top:10px;text-align:right}
+@media (prefers-reduced-motion:no-preference){.ev{animation:rise .8s ease-out both .2s}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.quote{font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.3}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:s}
+.steps div{background:var(--card);border-radius:14px;padding:18px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--deep);color:#fff;font-weight:700;margin-bottom:12px}
+.steps p,.pr p{color:var(--mute);font-size:15px;margin:0}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.pr div{border-top:3px solid var(--deep);padding-top:14px}
+.alt{background:var(--card)}
+.status{background:var(--deep2);color:#fff}
+.status ul{padding-left:20px;margin:0}.status li{margin-bottom:8px}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.mock{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.notes div{margin:0!important;font-size:12px;padding:8px}.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><i></i>Xavi</a>
+  <nav class="links"><a href="#problem" data-t="nProblem">Why</a><a href="#how" data-t="nHow">How it works</a><a href="#principles" data-t="nPrin">Principles</a><a href="#status" data-t="nStatus">Status</a></nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language">한국어</button>
+</div></header>
+
+<section class="band hero" id="home"><div class="wrap">
+  <div>
+    <h1 data-t="h1">Your effort, made visible.</h1>
+    <p class="lead" data-t="lead">Xavi is an AI that turns your scattered records into evidence of what you can do, and a story of who you are becoming.</p>
+    <div class="cta"><a class="btn p" href="#how" data-t="cta1">See how it works</a><a class="btn s" href="#principles" data-t="cta2">Read the principles</a></div>
+  </div>
+  <div class="mock" aria-label="Sample: notes turning into an evidence card">
+    <div class="notes">
+      <div><b data-t="n1d">Mon</b><span data-t="n1">Explained a hard concept to a teammate in 10 min</span></div>
+      <div><b data-t="n2d">Wed</b><span data-t="n2">Finished chapter 3 problems, 18 of 20 right</span></div>
+      <div><b data-t="n3d">Sat</b><span data-t="n3">Fixed a broken process nobody owned</span></div>
+    </div>
+    <div class="ev">
+      <h4 data-t="evh">Evidence card · last 30 days</h4>
+      <div class="who" data-t="evw">What you can show</div>
+      <div class="row"><span data-t="a1">Teaching</span><div class="bar"><span style="width:72%"></span></div><span class="k" data-t="k1">9 records</span></div>
+      <div class="row"><span data-t="a2">Math</span><div class="bar"><span style="width:58%"></span></div><span class="k" data-t="k2">90% accuracy</span></div>
+      <div class="row"><span data-t="a3">Ownership</span><div class="bar"><span style="width:40%"></span></div><span class="k" data-t="k3">4 records</span></div>
+      <div class="story" data-t="story">“You turn confusion into clarity for others, and you step in where nobody is responsible.”</div>
+      <div class="chips"><span data-t="c1">3 sources</span><span data-t="c2">dated</span><span data-t="c3">you own it</span></div>
+      <div class="sample" data-t="sample">Sample data</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="problem"><div class="wrap two">
+  <div><h2 data-t="pH">You worked hard. Nobody can see it.</h2></div>
+  <div>
+    <p data-t="p1">Most of what we can do never shows up on a résumé. It's spread across notes, chats, projects and days nobody remembers.</p>
+    <p data-t="p2">So people who tried hard go unrecognized, and people with real ability can't put it to use. That loss is quiet, but it adds up for a whole life.</p>
+    <p class="quote" data-t="pQ">Xavi keeps your history clear, so it can't be blurred.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="how"><div class="wrap">
+  <h2 data-t="hH">How it works</h2>
+  <p data-t="hS">A few minutes of recording a day. Xavi does the structuring.</p>
+  <div class="steps">
+    <div><h3 data-t="s1h">Record</h3><p data-t="s1">Write what you did today. Link the proof: a file, a photo, a result.</p></div>
+    <div><h3 data-t="s2h">Structure</h3><p data-t="s2">AI maps your records into abilities, with units and numbers instead of adjectives.</p></div>
+    <div><h3 data-t="s3h">Narrate</h3><p data-t="s3">Your records become a story: your own history, in order, backed by evidence.</p></div>
+    <div><h3 data-t="s4h">Grow</h3><p data-t="s4">See your comparative advantage and what to build next, toward standing on your own.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="principles"><div class="wrap">
+  <h2 data-t="rH">What we believe</h2>
+  <div class="pr">
+    <div><h3 data-t="r1h">Education is making room</h3><p data-t="r1">Not teaching others, but never ignoring their potential and making room beside you to work together.</p></div>
+    <div><h3 data-t="r2h">Measure, don't judge</h3><p data-t="r2">Objective measurement built on physical thinking: units and numbers, not opinions.</p></div>
+    <div><h3 data-t="r3h">Your history is yours</h3><p data-t="r3">Records, proof, evidence. Keeping them protects your identity. You own your data.</p></div>
+    <div><h3 data-t="r4h">Help each other</h3><p data-t="r4">Value comes from harmony. Not me helping you, but finding where we each are useful.</p></div>
+    <div><h3 data-t="r5h">Survive first, then advantage</h3><p data-t="r5">A personal assistant that helps you stand on your feet, then live by your comparative advantage.</p></div>
+    <div><h3 data-t="r6h">Independence</h3><p data-t="r6">The goal is mental and economic independence, judged by what you do now, not by which school you went to.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div><h2 data-t="fH">Built first for people in their 20s</h2></div>
+  <div><p data-t="f1">For anyone whose ability is ahead of their credentials: students on a break, people changing paths, people who learn outside the classroom.</p><p data-t="f2">Later, the same evidence can help hiring and talent development work better for everyone.</p></div>
+</div></section>
+
+<section class="band status" id="status"><div class="wrap two">
+  <div><h2 data-t="tH">Where Xavi is now</h2><p data-t="tS">Early, and honest about it.</p></div>
+  <ul>
+    <li data-t="t1">Not a product yet. This page explains the idea.</li>
+    <li data-t="t2">We are testing the format on our own daily records first.</li>
+    <li data-t="t3">No sign-ups, no payments, nothing for sale.</li>
+  </ul>
+</div></section>
+
+<footer><div class="wrap"><span>Xavi</span><span data-t="foot">An idea in progress. 2026.</span></div></footer>
+
+<script>
+{
+const KO={nProblem:"왜",nHow:"작동 방식",nPrin:"원칙",nStatus:"현재",
+h1:"당신의 노력을, 보이게.",lead:"Xavi는 흩어진 기록을 AI로 정리해, 당신이 할 수 있는 것의 증거와 당신이 되어가는 사람의 서사로 바꿔줍니다.",cta1:"작동 방식 보기",cta2:"원칙 읽기",
+n1d:"월",n1:"어려운 개념을 팀원에게 10분 만에 설명함",n2d:"수",n2:"3장 문제 20개 중 18개 정답",n3d:"토",n3:"아무도 맡지 않던 고장 난 절차를 고침",
+evh:"증거 카드 · 최근 30일",evw:"보여줄 수 있는 것",a1:"가르치기",a2:"수학",a3:"주인의식",k1:"기록 9개",k2:"정답률 90%",k3:"기록 4개",
+story:"“다른 사람의 혼란을 명료함으로 바꾸고, 책임자가 없는 곳에 먼저 나서는 사람.”",c1:"출처 3곳",c2:"날짜 기록",c3:"내 소유",sample:"예시 데이터",
+pH:"열심히 했는데, 아무도 모른다.",p1:"우리가 할 수 있는 것 대부분은 이력서에 나타나지 않아요. 메모, 대화, 프로젝트, 아무도 기억하지 않는 하루들에 흩어져 있죠.",p2:"그래서 노력했지만 인정받지 못하고, 능력이 있지만 써먹지 못해요. 조용한 손실이지만, 평생 쌓이면 커요.",pQ:"Xavi는 당신의 역사가 흐려지지 않게, 선명하게 지킵니다.",
+hH:"작동 방식",hS:"하루 몇 분 기록하면, 구조화는 Xavi가 합니다.",s1h:"기록",s1:"오늘 한 일을 적고, 증거(파일, 사진, 결과)를 붙여요.",s2h:"구조화",s2:"AI가 기록을 능력으로 정리해요. 형용사 대신 단위와 수치로.",s3h:"서사",s3:"기록이 증거가 붙은 당신만의 역사, 하나의 이야기가 돼요.",s4h:"성장",s4:"나의 비교우위와 다음에 키울 것을 보고, 독립을 향해 나아가요.",
+rH:"우리가 믿는 것",r1h:"교육은 곁을 내어주는 것",r1:"가르치는 게 아니라, 다른 사람의 잠재력을 무시하지 않고 협업하도록 곁을 내어주는 것.",r2h:"판단하지 말고 측정하기",r2:"주관적 의견이 아닌, 단위와 수치 같은 물리학적 사고에 기반한 객관적 측정.",r3h:"당신의 역사는 당신 것",r3:"기록, 증명, 증거. 그것이 정체성을 지켜요. 데이터는 당신이 소유해요.",r4h:"서로 돕기",r4:"조화를 통한 가치 창출. 내가 남을 돕는 게 아니라, 서로의 쓸모를 발견하는 것.",r5h:"생존이 먼저, 그다음 비교우위",r5:"먼저 자립하도록, 그다음 비교우위로 살아가도록 돕는 개인 비서.",r6h:"독립",r6:"목표는 정신적·경제적 독립. 어느 학교를 나왔는지가 아니라 지금 하는 일로.",
+fH:"먼저, 20대를 위해",f1:"자격증보다 능력이 앞서 있는 사람들. 휴학 중인 학생, 진로를 바꾸는 사람, 교실 밖에서 배우는 사람.",f2:"나중에는 같은 증거가 채용과 인재 개발을 모두에게 더 낫게 만들 수 있어요.",
+tH:"Xavi는 지금",tS:"초기 단계이고, 그걸 숨기지 않아요.",t1:"아직 제품이 아니에요. 이 페이지는 아이디어 소개예요.",t2:"먼저 우리 자신의 매일 기록으로 형식을 실험하고 있어요.",t3:"가입, 결제, 판매하는 것 없음.",foot:"진행 중인 아이디어. 2026."};
+const els=[...document.querySelectorAll('[data-t]')];
+const EN={};els.forEach(e=>EN[e.dataset.t]=e.textContent);
+const btn=document.getElementById('lang');
+const set=l=>{const d=l==='ko'?KO:EN;els.forEach(e=>{const v=d[e.dataset.t];if(v!=null)e.textContent=v});
+ document.documentElement.lang=l;btn.textContent=l==='ko'?'English':'한국어';
+ try{localStorage.setItem('xavi-lang',l)}catch(_){}};
+let cur='en';try{cur=localStorage.getItem('xavi-lang')||'en'}catch(_){}
+if(cur==='ko')set('ko');
+btn.addEventListener('click',()=>{cur=cur==='ko'?'en':'ko';set(cur)});
+}
+</script>
+</body>
+</html>
