@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xavi 프로젝트: 경제학으로 주식 보기</title>
+<meta name="claude:search" content="Xavi의 첫 학습 증빙 프로젝트 페이지. 인구와 1인당 GDP에서 시작해 가계 소득, 소비, 저축, 시장 유동성, 환율, 금리차까지 거시경제 고리를 가설-데이터-검증으로 따라가며 주식시장을 분석하는 단계별 가이드와 계산기, 보고서 양식이 있다. 짙은 청록과 코랄의 한국어 페이지. 경제 스터디, 프로젝트 기반 학습, 톱다운 분석.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 스터디 리더가 건네는 실습 가이드. 차분하고 정확하게, 숫자에는 단위.
+   IDEA: 거시경제에서 주식까지 내려오는 하나의 사슬. 각 고리 = 가설 → 데이터 → 검증.
+   PICTURE: 첫 화면의 사슬 다이어그램(인구·GDP → 가계 → 저축 → 시장, 옆가지 환율·금리).
+   COLOUR and TYPE: 랜딩과 같은 청록 + 코랄. Inter Tight / Noto Sans KR.
+   LAYOUT: 메뉴, 히어로+사슬, 단계 링크, 7단계 카드(계산기 포함), 보고서 양식, 주의. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#11181b,#eef2f2);--mute:light-dark(#55636a,#9fb0b4);
+--line:light-dark(#e1e8e9,#23302f);--deep:#0f4c5c;--acc:#ff6b4a;--card:light-dark(#f3f7f7,#162022);--paper:light-dark(#ffffff,#121b1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR","Inter Tight",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:960px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,48px)}h2{font-size:clamp(24px,4vw,32px);margin-bottom:12px}h3{font-size:19px;margin:0 0 8px}
+p{margin:0 0 10px}a{color:inherit;text-underline-offset:3px}
+html{scroll-padding-top:120px}
+.top{position:sticky;top:0;z-index:9;background:var(--deep);color:#fff}
+.top .wrap{max-width:1140px;display:flex;align-items:center;gap:6px;padding:6px max(5vw,16px);flex-wrap:wrap}
+.logo{font:700 22px "Inter Tight",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px;min-height:44px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.menu{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center;gap:6px}
+.menu a[aria-current]{background:rgba(255,255,255,.16)}
+.menu small{font-size:11px;opacity:.7}
+.hero{background:var(--deep);color:#fff}
+.hero .lead{font-size:18px;opacity:.92;max-width:40em}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:24px;position:relative}
+.chain div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px;font-size:14px;line-height:1.4;position:relative}
+.chain b{display:block;font-size:15px;margin-bottom:2px}
+.chain div:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:var(--acc);font-weight:700}
+.chain .end{background:var(--acc);color:#1a0b06;border-color:var(--acc)}
+.side{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.side span{border:1px dashed rgba(255,255,255,.5);border-radius:999px;padding:4px 12px}
+.jump{position:sticky;top:56px;z-index:8;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{background:var(--card);outline:2px solid var(--acc)}
+.step{background:var(--card);border-radius:16px;padding:clamp(16px,3vw,24px);margin-bottom:16px}
+.step .no{font:700 14px "Inter Tight",sans-serif;color:var(--acc)}
+.kv{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.f{font-family:"Inter Tight",sans-serif;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:inline-block;margin:2px 0}
+.hyp{border-left:3px solid var(--acc);padding-left:12px;margin-top:10px}
+.warn{font-size:14px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:12px}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.calc input{font:16px "Inter Tight",sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);min-height:44px;width:100%}
+.calc input:focus-visible{outline:2px solid var(--acc)}
+.out{margin-top:10px;display:grid;gap:6px}
+.out div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--paper);border-radius:8px;padding:8px 12px;font-size:15px}
+.out b{font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+textarea{width:100%;min-height:340px;font:14px/1.6 "Noto Sans KR",sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.btn{font:600 15px inherit;font-family:inherit;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;margin-top:10px}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{background:var(--card);border-radius:12px;padding:14px 16px;font-size:14px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:700px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.chain div:nth-child(2)::after{content:"↓";right:auto;left:-5px;top:auto;bottom:-14px;transform:none}}
+@media(max-width:600px){.jump{top:auto;position:static}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html"><i></i>Xavi</a>
+  <nav class="menu"><a href="index.html" aria-current="page">My page</a><a href="indicators.html">Economic indicators</a><a href="resources.html">경제학 자료</a></nav>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+  <p style="opacity:.8;font-size:14px">프로젝트 01 · 경제학 증빙</p>
+  <h1>경제학으로 주식시장 읽기</h1>
+  <p class="lead">나라 전체의 숫자에서 시작해 우리 집 지갑, 그리고 주식시장까지 내려옵니다. 고리마다 가설을 세우고, 공식 데이터로 확인하고, 결과를 한 장의 보고서로 남겨요. 이 보고서가 경제학을 공부했다는 증거가 됩니다.</p>
+  <div class="chain">
+    <div><b>1 · 나라</b>인구, GDP, 1인당 GDP</div>
+    <div><b>2~4 · 가계</b>소득, 비소비지출, 소비, 저축</div>
+    <div><b>5 · 유동성</b>저축 중 주식으로 오는 돈</div>
+    <div class="end"><b>시장 판단</b>대세, 업종, 대형주</div>
+  </div>
+  <div class="side"><span>옆가지 6 · 환율 → 수출주</span><span>옆가지 7 · 금리차 → 외국인 → 대형주</span></div>
+</div></section>
+
+<nav class="jump"><div class="scroll">
+  <a href="#s1">1 나라</a><a href="#s2">2 소득</a><a href="#s3">3 소비</a><a href="#s4">4 저축</a><a href="#s5">5 유동성</a><a href="#s6">6 환율</a><a href="#s7">7 금리차</a><a href="#report">보고서</a><a href="#rules">주의</a>
+</div></nav>
+
+<section class="band"><div class="wrap">
+  <div class="note"><b>진행 방법.</b> 한 주에 1~2단계씩. 숫자는 반드시 출처, 기준 시점, 단위와 함께 적어요. 계산기는 입력한 값으로만 계산하고, 값은 직접 데이터에서 찾아 넣어요.</div>
+  <div style="height:16px"></div>
+  <div id="steps"></div>
+
+  <div class="step" id="calc">
+    <span class="no">계산기 · 1~4단계</span>
+    <h3>숫자를 넣으면 고리가 이어져요</h3>
+    <div class="calc">
+      <label>명목 GDP (조 원, 연간)<input id="gdp" inputmode="decimal" placeholder="예: ECOS에서 확인"></label>
+      <label>인구 (만 명)<input id="pop" inputmode="decimal"></label>
+      <label>원/달러 환율 (원)<input id="fx" inputmode="decimal"></label>
+      <label>가구당 월 소득 (만 원)<input id="inc" inputmode="decimal"></label>
+      <label>월 비소비지출 (만 원)<input id="nce" inputmode="decimal"></label>
+      <label>월 소비지출 (만 원)<input id="con" inputmode="decimal"></label>
+      <label>소비자물가지수 (기준=100)<input id="cpi" inputmode="decimal"></label>
+      <label>가구 수 (만 가구)<input id="hh" inputmode="decimal"></label>
+    </div>
+    <div class="out" id="out"></div>
+  </div>
+</div></section>
+
+<section class="band" id="report" style="background:var(--card)"><div class="wrap">
+  <h2>결과물: 한 장 보고서</h2>
+  <p>이 양식을 채우면 프로젝트 완료예요. 복사해서 메모 앱이나 Xavi 기록에 붙여 넣으세요.</p>
+  <textarea id="tpl" aria-label="보고서 양식"></textarea>
+  <button class="btn" id="copy" type="button">양식 복사</button> <span id="copied" class="warn" aria-live="polite"></span>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <h2>주의</h2>
+  <p>이 프로젝트는 경제학 공부와 분석 연습입니다. 특정 종목의 매수·매도 추천이나 투자 자문이 아니에요. 투자 판단과 결과는 각자의 책임이에요.</p>
+  <p class="warn">근무, 부대, 계급 같은 정보는 보고서에 적지 마세요.</p>
+</div></section>
+<footer>Xavi · 공부한 것을 증거로. 2026.</footer>
+
+<script>
+{
+const S=[
+{id:"s1",t:"나라 전체의 크기",q:"한국 경제는 얼마나 크고, 한 사람당 얼마를 만들어 내나?",f:["1인당 GDP(원) = 명목 GDP ÷ 인구","1인당 GDP(달러) = 1인당 GDP(원) ÷ 원/달러 환율"],d:[["한국은행 ECOS","https://ecos.bok.or.kr"],["통계청 KOSIS","https://kosis.kr"]],h:"1인당 GDP가 늘어나는 해에는 가계 소득도 늘어난다.",o:"최근 10년 1인당 GDP 표 1개와 증가율"},
+{id:"s2",t:"가계가 실제로 쓸 수 있는 돈",q:"월급에서 세금·보험료·이자를 빼면 얼마가 남나?",f:["처분가능소득 = 소득 − 비소비지출","비소비지출 = 세금 + 사회보험료 + 이자 등"],d:[["KOSIS 가계동향조사","https://kosis.kr"]],h:"비소비지출 비중이 커지면 쓸 수 있는 돈이 줄어 소비가 약해진다.",o:"가구당 월 처분가능소득 추이와 비소비지출 비중(%)"},
+{id:"s3",t:"물가를 걷어낸 진짜 소비",q:"소비가 늘어난 건 많이 사서인가, 비싸져서인가?",f:["실질 소비지출 = 명목 소비지출 ÷ (소비자물가지수 ÷ 100)","평균소비성향(%) = 소비지출 ÷ 처분가능소득 × 100"],d:[["KOSIS 소비자물가지수","https://kosis.kr"]],h:"물가가 빠르게 오르는 시기에는 명목 소비가 늘어도 실질 소비는 정체한다.",o:"명목 vs 실질 소비 그래프 1개"},
+{id:"s4",t:"남는 돈, 저축",q:"가계는 한 달에 얼마를 남기고, 나라 전체로는 얼마인가?",f:["흑자액(저축) = 처분가능소득 − 소비지출","흑자율(%) = 흑자액 ÷ 처분가능소득 × 100","가계 저축 총량(추정) = 월 흑자액 × 12 × 가구 수"],d:[["KOSIS 가계동향조사","https://kosis.kr"]],h:"흑자율이 오르는 시기에는 금융시장으로 갈 수 있는 돈이 늘어난다.",o:"흑자율 추이와 연간 저축 총량 추정치(조 원)",w:"총량은 거친 추정이에요. 계산 방식과 한계를 보고서에 꼭 적어요."},
+{id:"s5",t:"저축 중 주식시장으로 오는 돈",q:"남는 돈이 실제로 주식시장에 들어왔나?",f:["확인 지표: 투자자예탁금 증감, 개인 순매수","비교: 4단계 저축 추세 vs 예탁금 추세"],d:[["금융투자협회 FreeSIS","https://freesis.kofia.or.kr"],["한국거래소 KRX","https://data.krx.co.kr"]],h:"저축이 늘어난 시기에 투자자예탁금도 늘었고, 그 시기 코스피는 상승세였다.",o:"저축·예탁금·코스피 3개 추세를 한 표로 비교, 가설 맞음/틀림 판정",w:"한국 가계 저축은 예금과 부동산으로 많이 가요. 저축만 보고 대세를 판단하면 틀리기 쉬워서, 실제 유입 지표를 꼭 같이 봐요."},
+{id:"s6",t:"옆가지: 환율과 수출 기업",q:"원화가 약해지면 수출 기업 실적이 좋아지나?",f:["달러 표시 가격 = 원화 가격 ÷ 원/달러 환율","비교: 환율 변화 vs 수출 기업 영업이익 변화(분기)"],d:[["ECOS 환율","https://ecos.bok.or.kr"],["DART 전자공시","https://dart.fss.or.kr"]],h:"원/달러 환율이 오른 분기에 수출 비중이 큰 기업의 영업이익이 늘었다.",o:"수출 기업 2곳의 환율-이익 비교표",w:"원자재를 수입하는 기업은 비용도 같이 올라요. 반도체처럼 글로벌 경기가 더 큰 업종도 있어요."},
+{id:"s7",t:"옆가지: 금리차와 외국인 자금",q:"한국과 미국의 금리 차이가 외국인 매매를 움직이나?",f:["한미 금리차 = 한국 기준금리 − 미국 기준금리","비교: 금리차 변화 vs 외국인 순매수(대형주)"],d:[["ECOS 금리","https://ecos.bok.or.kr"],["KRX 투자자별 매매","https://data.krx.co.kr"]],h:"금리차가 줄거나 역전이 완화된 시기에 외국인이 대형주를 순매수했다.",o:"금리차와 외국인 순매수 월별 비교",w:"외국인 자금은 환율 전망, 글로벌 위험 선호에도 크게 움직여요. 금리차 하나로 설명되지 않으면 그것도 결과예요."}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<article class="step" id="${s.id}"><span class="no">${i+1}단계</span><h3>${esc(s.t)}</h3><p>${esc(s.q)}</p>
+<dl class="kv"><dt>공식</dt><dd>${s.f.map(x=>`<span class="f">${esc(x)}</span>`).join('<br>')}</dd>
+<dt>데이터</dt><dd>${s.d.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(' · ')}</dd>
+<dt>결과물</dt><dd>${esc(s.o)}</dd></dl>
+<div class="hyp"><b>가설 예시</b><br>${esc(s.h)}<br><span class="warn">데이터로 확인해서 맞음 / 틀림 / 부분적으로 맞음을 판정해요.</span></div>
+${s.w?`<p class="warn" style="margin-top:10px">⚠ ${esc(s.w)}</p>`:''}</article>`).join('');
+const ids=['gdp','pop','fx','inc','nce','con','cpi','hh'];const v=k=>parseFloat((document.getElementById(k).value||'').replace(/,/g,''));
+const fmt=(n,d=0)=>isFinite(n)?n.toLocaleString('ko-KR',{maximumFractionDigits:d}):'—';
+const calc=()=>{const g=v('gdp'),p=v('pop'),fx=v('fx'),i=v('inc'),n=v('nce'),c=v('con'),cpi=v('cpi'),h=v('hh');
+ const pcW=g*1e12/(p*1e4),pcD=pcW/fx,disp=i-n,real=c/(cpi/100),sav=disp-c,rate=sav/disp*100,mpc=c/disp*100,tot=sav*1e4*12*h*1e4/1e12;
+ const R=[["1인당 GDP",fmt(pcW/1e4)+" 만 원"],["1인당 GDP (달러)",fmt(pcD)+" 달러"],["처분가능소득 (월)",fmt(disp,1)+" 만 원"],["비소비지출 비중",fmt(n/i*100,1)+" %"],["실질 소비지출 (월)",fmt(real,1)+" 만 원"],["평균소비성향",fmt(mpc,1)+" %"],["흑자액 (월)",fmt(sav,1)+" 만 원"],["흑자율",fmt(rate,1)+" %"],["가계 저축 총량 (연, 추정)",fmt(tot,1)+" 조 원"]];
+ document.getElementById('out').innerHTML=R.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+ try{localStorage.setItem('xavi-p1',JSON.stringify(ids.map(k=>document.getElementById(k).value)))}catch(_){}};
+try{const s=JSON.parse(localStorage.getItem('xavi-p1')||'[]');ids.forEach((k,j)=>{if(s[j])document.getElementById(k).value=s[j]})}catch(_){}
+ids.forEach(k=>document.getElementById(k).addEventListener('input',calc));calc();
+const tpl=document.getElementById('tpl');
+tpl.value=`[Xavi 프로젝트 01] 경제학으로 주식시장 읽기
+이름(별명):            작성일:
+기준 시점:
+
+1. 나라: 1인당 GDP =      (출처, 단위)
+2. 가계 처분가능소득 =      / 비소비지출 비중 =
+3. 실질 소비 추세:
+4. 흑자율 =      / 저축 총량(추정) =
+5. 가설: 
+   데이터:
+   판정: 맞음 / 틀림 / 부분적
+6. 환율 → 수출 기업 (선택):
+7. 금리차 → 외국인 (선택):
+
+결론: 지금 시장은 ______ 라고 판단한다. 근거 3가지:
+1)
+2)
+3)
+
+틀릴 수 있는 이유:
+나와의 연결 (이 공부가 나에게 어떤 쓸모가 있나):
+`;
+const msg=document.getElementById('copied');
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(tpl.value);msg.textContent='복사했어요'}catch(_){tpl.select();msg.textContent='선택됐어요. 길게 눌러 복사하세요'}});
+}
+</script>
+</body>
+</html>
