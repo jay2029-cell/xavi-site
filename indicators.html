@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xavi Economic indicators</title>
+<meta name="claude:search" content="Xavi의 경제 지표 페이지. 환율·금리 등 실시간 시세 띠, 기준금리·환율·GDP·물가·가계 흑자율 같은 핵심 지표 표(값, 단위, 기준일, 출처), 섹터별 오늘의 소식, 공식 통계 사이트 바로가기가 있다. 짙은 청록과 코랄의 한국어 페이지. 경제 대시보드, 매크로 지표판.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.v{text-align:right;font:600 17px "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-size:12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.links2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.links2 a{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;min-height:44px}
+.links2 small{display:block;color:var(--mute)}
+#tv{min-height:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td.v{text-align:start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="intro.html" title="Xavi 소개"><i></i>Xavi</a>
+  <nav class="menu"><a href="index.html">My page</a><a href="indicators.html" aria-current="page">Economic indicators</a><a href="resources.html">경제학 자료</a></nav>
+</div></header>
+<section class="band hero"><div class="wrap">
+  <h1>Economic indicators</h1>
+  <p>공부하고 프로젝트할 때 쓰는 진짜 숫자들. 모든 값에는 단위, 기준일, 출처가 붙어요.</p>
+</div></section>
+<main class="band"><div class="wrap">
+  <div class="card"><h2>실시간 시세</h2><div id="tv"><p class="mute">시세 띠를 불러오는 중… (미리보기에서는 보이지 않을 수 있어요)</p></div></div>
+
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">핵심 지표</h2><span class="mute" id="note1"></span></div>
+    <table class="stack" style="margin-top:10px"><thead><tr><th>지표</th><th style="text-align:right">값</th><th>기준일</th><th>왜 보나</th><th>출처</th></tr></thead><tbody id="ind"></tbody></table>
+  </div>
+
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">오늘의 섹터 소식</h2><span class="mute" id="note2"></span></div>
+    <div class="tabs" id="sec" style="margin-top:12px"></div><div id="news"></div>
+  </div>
+
+  <div class="card"><h2>공식 데이터 바로가기</h2><div class="links2" id="src"></div></div>
+</div></main>
+<footer>Xavi · 공부용 정보이며 투자 권유가 아니에요.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const X=window.Xavi,$=id=>document.getElementById(id),e=X.esc;
+const SRC=[["한국은행 ECOS","https://ecos.bok.or.kr","금리, 환율, GDP, 100대 통계지표"],["통계청 KOSIS","https://kosis.kr","인구, 가계동향, 물가"],["금융투자협회 FreeSIS","https://freesis.kofia.or.kr","투자자예탁금, 신용융자"],["한국거래소 KRX","https://data.krx.co.kr","지수, 투자자별 매매"],["DART 전자공시","https://dart.fss.or.kr","기업 재무제표, 실적"],["미국 FRED","https://fred.stlouisfed.org","미국 금리, 물가, 고용"]];
+$('src').innerHTML=SRC.map(([n,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><b>${n}</b><small>${d}</small></a>`).join('');
+const BASE=[["한국 기준금리","%","돈의 가격. 예금·대출·주식 밸류에이션의 출발점","https://ecos.bok.or.kr"],["미국 기준금리","%","한미 금리차 → 외국인 자금 흐름","https://fred.stlouisfed.org"],["원/달러 환율","원","수출 기업 가격 경쟁력, 외국인 매매","https://ecos.bok.or.kr"],["실질 GDP 성장률 (전기비)","%","경기의 큰 방향","https://ecos.bok.or.kr"],["1인당 GDP","달러","나라 전체의 생산성 수준","https://ecos.bok.or.kr"],["소비자물가 상승률 (전년동월비)","%","금리 결정과 실질 소비","https://kosis.kr"],["가계 흑자율","%","남는 돈 → 금융시장 유입 여력","https://kosis.kr"],["투자자예탁금","조 원","주식시장 대기 자금","https://freesis.kofia.or.kr"]];
+const tv=()=>{const box=$('tv');const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';s.async=true;
+ s.textContent=JSON.stringify({symbols:[{proName:"FX_IDC:USDKRW",title:"원/달러"},{proName:"FX_IDC:JPYKRW",title:"원/엔"},{proName:"TVC:US10Y",title:"미국 10년물"},{proName:"TVC:KR10Y",title:"한국 10년물"},{proName:"TVC:GOLD",title:"금"},{proName:"TVC:USOIL",title:"WTI 유가"}],showSymbolLogo:false,colorTheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',isTransparent:true,displayMode:'adaptive',locale:'kr'});
+ const w=document.createElement('div');w.className='tradingview-widget-container';w.innerHTML='<div class="tradingview-widget-container__widget"></div>';w.appendChild(s);
+ s.onerror=()=>{box.innerHTML='<p class="mute">시세 띠를 불러오지 못했어요. 도메인에 올리면 보여요.</p>'};box.innerHTML='';box.appendChild(w);};
+tv();
+const renderInd=rows=>{$('ind').innerHTML=rows.map(r=>`<tr><td data-l="지표"><b>${e(r.title)}</b></td><td class="v" data-l="값">${r.value?e(r.value)+' '+e(r.unit||''):'—'}</td><td data-l="기준일">${e(r.as_of||'—')}</td><td data-l="왜 보나" class="mute">${e(r.body||'')}</td><td data-l="출처">${/^https?:\/\//.test(r.url||'')?`<a href="${e(r.url)}" target="_blank" rel="noopener">보기</a>`:''}</td></tr>`).join('');};
+const base=()=>BASE.map(([t,u,b,l])=>({title:t,unit:u,body:b,url:l}));
+let news=[],sector='전체';
+const renderNews=()=>{const secs=['전체',...new Set(news.map(n=>n.sector||'기타'))];
+ $('sec').innerHTML=secs.map(s=>`<button type="button" aria-selected="${s===sector}" data-s="${e(s)}">${e(s)}</button>`).join('');
+ const list=news.filter(n=>sector==='전체'||(n.sector||'기타')===sector);
+ $('news').innerHTML=list.length?list.map(n=>`<div class="item"><span class="tag">${e(n.sector||'기타')}</span> <b>${e(n.title)}</b> <span class="mute">${e(n.as_of||'')}</span>${n.body?`<p>${e(n.body)}</p>`:''}${/^https?:\/\//.test(n.url||'')?`<p><a href="${e(n.url)}" target="_blank" rel="noopener">원문 보기</a></p>`:''}</div>`).join(''):'<p class="mute">아직 오늘의 소식이 없어요.</p>';};
+$('sec').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){sector=b.dataset.s;renderNews()}});
+(async()=>{
+ if(!X.sb){renderInd(base());$('note1').textContent='연결 전: 볼 지표 목록만 보여요';
+  news=[{sector:'반도체',title:'예시: 오늘의 소식은 이렇게 보여요',body:'한 줄 요약과 원문 링크, 그리고 공부와의 연결 한 줄.'}];$('note2').textContent='예시';renderNews();return;}
+ try{const r=await X.posts(['indicator','news']);const ind=r.filter(x=>x.category==='indicator');news=r.filter(x=>x.category==='news');
+  if(ind.length)renderInd(ind);else{renderInd(base());$('note1').textContent='값은 곧 채워져요';}renderNews();}
+ catch(err){renderInd(base());$('note1').textContent='불러오지 못했어요';renderNews();}
+})();
+}
+</script>
+</body>
+</html>

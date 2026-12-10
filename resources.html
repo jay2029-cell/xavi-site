@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xavi 경제학 자료</title>
+<meta name="claude:search" content="Xavi의 경제학 자료실. 무료 경제학 강의(KOCW, K-MOOC, MIT OCW, Khan Academy), 스터디 강의 노트, 스터디 교재와 추천 도서를 종류별로 모아 둔 한국어 페이지. 짙은 청록과 코랄. 강의 모음, 추천 도서 목록, 학습 자료실.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.res a,.res div{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none}
+.res b{display:block;font-size:16px}.res small{color:var(--mute);font-size:14px}
+.res .lv{display:inline-block;font-size:12px;color:#1a0b06;background:var(--acc);border-radius:999px;padding:1px 8px;margin-top:6px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="intro.html" title="Xavi 소개"><i></i>Xavi</a>
+  <nav class="menu"><a href="index.html">My page</a><a href="indicators.html">Economic indicators</a><a href="resources.html" aria-current="page">경제학 자료</a></nav>
+</div></header>
+<section class="band hero"><div class="wrap">
+  <h1>경제학 자료</h1>
+  <p>스터디 교재, 무료 강의, 강의 노트, 추천 도서. 막힐 때 여기서 찾아요.</p>
+</div></section>
+<nav class="band" style="padding-block:12px 0"><div class="wrap tabs" id="tabs"><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="#books">교재·추천 도서</a><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="#lectures">강의</a><a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="#notes">강의 노트</a></div></nav>
+<main class="band"><div class="wrap">
+  <section class="card" id="books"><h2>교재와 추천 도서</h2><div class="res" id="rb"></div></section>
+  <section class="card" id="lectures"><h2>무료 강의</h2><div class="res" id="rl"></div></section>
+  <section class="card" id="notes"><h2>강의 노트</h2><div class="res" id="rn"></div>
+    <p class="mute" style="margin-top:12px">직접 만든 노트만 올려요. 교재를 찍거나 스캔한 자료, 유료 강의 자료는 저작권 때문에 올리지 않아요.</p></section>
+</div></main>
+<footer>Xavi · 공부한 것을 증거로.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script>
+{
+const X=window.Xavi,$=id=>document.getElementById(id),e=X.esc;
+const BOOKS=[{title:"맨큐의 경제학",body:"스터디 학문 교재. 경제학 원론 전체 지도.",sector:"스터디 교재"},{title:"주식 타짜",body:"스터디 독서 교재.",sector:"스터디 교재"},{title:"주식투자 무작정 따라하기",body:"스터디 독서 교재. 주식 기초 용어와 실전 흐름.",sector:"스터디 교재"},{title:"돈의 심리학 (모건 하우절)",body:"투자에서 심리가 왜 중요한지.",sector:"추천"},{title:"불변의 법칙 (모건 하우절)",body:"시간이 지나도 바뀌지 않는 인간 행동.",sector:"추천"}];
+const LECT=[{title:"KOCW 공개강의",url:"https://www.kocw.net",body:"국내 대학 경제학원론 강의. '경제학원론'으로 검색.",sector:"한국어"},{title:"K-MOOC",url:"https://www.kmooc.kr",body:"국내 대학 무료 온라인 강좌. 경제·금융 분야.",sector:"한국어"},{title:"MIT OCW 14.01 미시경제학",url:"https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/",body:"MIT 경제학 원론 강의와 노트.",sector:"영어"},{title:"Khan Academy 경제",url:"https://www.khanacademy.org/economics-finance-domain",body:"짧은 영상으로 거시·미시 개념.",sector:"영어"}];
+const card=r=>{const inner=`<b>${e(r.title)}</b>${r.body?`<small>${e(r.body)}</small>`:''}${r.sector?`<br><span class="lv">${e(r.sector)}</span>`:''}`;
+ return /^https?:\/\//.test(r.url||'')?`<a href="${e(r.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`;};
+const draw=(extra=[])=>{const by=c=>extra.filter(x=>x.category===c);
+ $('rb').innerHTML=[...BOOKS,...by('book')].map(card).join('');
+ $('rl').innerHTML=[...LECT,...by('lecture')].map(card).join('');
+ const n=by('note');$('rn').innerHTML=n.length?n.map(card).join(''):'<div><b>아직 노트가 없어요</b><small>수업이 시작되면 주차별 강의 노트가 여기에 올라와요.</small></div>';};
+draw();
+if(X.sb)X.posts(['book','lecture','note']).then(draw).catch(()=>{});
+}
+</script>
+</body>
+</html>
